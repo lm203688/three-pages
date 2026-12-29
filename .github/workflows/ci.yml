@@ -1,0 +1,105 @@
+name: threepages-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install helpers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb wget unzip python3-pip
+          python3 -m pip install --quiet pillow
+
+      - name: Download Godot 4.8 (Linux)
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+
+      - name: Import assets
+        run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import
+
+      - name: Verify project config and main-scene boot
+        run: |
+          grep -q 'run/main_scene="res://scenes/Main.tscn"' project.godot
+          grep -q 'import_etc2_astc=true' project.godot
+          grep -q 'window/handheld/orientation=1' project.godot
+          grep -q 'window/stretch/aspect="expand"' project.godot
+          test -f export_presets.cfg
+          grep -q 'com.lixing.compileerrorsthreepages' export_presets.cfg
+          grep -q 'targeted_device_family=0' export_presets.cfg
+          grep -q 'application/min_ios_version="16.0"' export_presets.cfg
+          grep -q 'application/export_project_only=true' export_presets.cfg
+          test -f assets/icon.png
+          timeout 25 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 3 || test $? -eq 124
+
+      - name: Rules, 12 rotors, 60 intercepts and 366-day daily tests
+        run: |
+          timeout 300 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --script tests/test_rules.gd
+
+      - name: UI smoke (title, dials, wheel zones, ladder, bombe, retry clean, ledger, manual, museum, daily, settings, erase, all 60)
+        run: |
+          timeout 360 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --script tests/smoke_ui.gd
+
+      - name: Render app icon (1024x1024)
+        run: |
+          python3 tools/make_icon.py
+          test -f assets/icon.png
+
+      - name: Capture 14 screens (360x640)
+        run: |
+          mkdir -p shots
+          TPG_SHOT_DIR="$PWD/shots" TPG_SHOT_TAG=std \
+            xvfb-run -a -s "-screen 0 360x640x24" \
+            timeout 280 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 360x640 \
+            --audio-driver Dummy --script scripts/capture_shots.gd
+          test "$(ls shots/*.png | wc -l)" -eq 14 || { echo "shots wrong count"; exit 1; }
+
+      - name: Capture 14 tall screens (360x780)
+        run: |
+          mkdir -p shots_tall
+          TPG_SHOT_DIR="$PWD/shots_tall" TPG_SHOT_TAG=tall \
+            xvfb-run -a -s "-screen 0 360x780x24" \
+            timeout 280 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 360x780 \
+            --audio-driver Dummy --script scripts/capture_shots.gd
+          test "$(ls shots_tall/*.png | wc -l)" -eq 14 || { echo "tall shots wrong count"; exit 1; }
+
+      - name: Capture 14 wide screens (480x640)
+        run: |
+          mkdir -p shots_wide
+          TPG_SHOT_DIR="$PWD/shots_wide" TPG_SHOT_TAG=wide \
+            xvfb-run -a -s "-screen 0 480x640x24" \
+            timeout 280 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 480x640 \
+            --audio-driver Dummy --script scripts/capture_shots.gd
+          test "$(ls shots_wide/*.png | wc -l)" -eq 14 || { echo "wide shots wrong count"; exit 1; }
+
+      - name: Compose App Store frames, web shots and contact sheet
+        run: |
+          python3 tools/make_store_shots.py
+          python3 tools/make_web_shots.py
+          python3 tools/make_contact_sheet.py
+
+      - name: Validate Pages bundle, store assets, ASCII guard and export preset
+        run: python3 tools/check_pages.py
+
+      - name: Upload captures, store frames and contact sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: threepages-shots
+          path: |
+            shots/*.png
+            shots_tall/*.png
+            shots_wide/*.png
+            store/*.png
+            docs/contact_sheet.png
+            assets/icon.png
+          if-no-files-found: error

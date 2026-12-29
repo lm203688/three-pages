@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - Three Pages</title>
+<style>
+  @font-face { font-family:"Table Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Table Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Brass Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#140d08; --bg2:#2a1c12; --panel:rgba(45,29,18,.88); --line:rgba(170,120,60,.55); --brass:#f3c969; --brass-hi:#ffe1a3; --copper:#e28b55; --paper:#f1dfbd; --sage:#c6d79b; --text:#f6e9cf; --muted:#c2a988; --dim:#8f7557; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(226,139,85,.17), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(243,201,105,.10), transparent 65%), linear-gradient(180deg,#140d08,#2a1c12 55%,#140d08); color:var(--text); font-family:"Table Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--brass); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(20,13,8,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Brass Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--brass); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Brass Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--brass); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Brass Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--brass); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:var(--paper); }
+  .lede { font-size:18px; color:#e6d3b5; margin:0 0 24px; }
+  .contact { border:1px solid rgba(243,201,105,.6); background:linear-gradient(135deg, rgba(243,201,105,.12), rgba(45,29,18,.88)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Brass Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--brass); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Brass Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:var(--paper); padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#e6d3b5; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#e6d3b5; } .faq li { margin-bottom:6px; } .faq li b { color:var(--brass-hi); }
+  code { font-family:"Brass Mono",ui-monospace,Menlo,Consolas,monospace; color:var(--brass-hi); background:rgba(243,201,105,.08); padding:1px 5px; border:1px solid rgba(243,201,105,.18); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#f4e3c6; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="Three Pages icon"><span>THREE PAGES<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Turn the brass wheel until the page speaks.</h1>
+  <p class="lede">Three Pages is a solo offline decipher puzzle. If a dispatch will not open or a dial feels stuck, start here. Almost every answer is on the crib note, in the HOW TO READ pages, or one click away on a rotor.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the intercept number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I read a dispatch?</h2>
+    <p>Each dispatch is three short pages on one parchment sheet. At the top you see the AS RECEIVED wire copy in five-letter groups. Below it are PAGE I, PAGE II and PAGE III, drawn in dark ink until you align the wheels. Turn the three brass rotors (Rotor I, Rotor II, Rotor III) with the + and - buttons or by tapping the upper or lower half of a wheel. Page I is decoded by Rotor I alone. Page II passes through Rotor I and Rotor II. Page III passes through all three. Use RESET to return all three dials to AAA.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>What is the crib note?</h2>
+    <p>The strip at the bottom of the sheet names one known word on the named page, for example <code>Page I carries "MEET"</code>. That word is genuinely in the page plaintext; when the correct wheel is set, the word appears in English and is highlighted on the page. Use the crib as an anchor to recognise the right wheel setting. It does not reveal any other page and it never places a wheel for you.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>What does BOMBE do?</h2>
+    <p>BOMBE is the hint button. Each tap sets one wrong rotor to its correct value for you and marks the dispatch as assisted, so it will close with the ASSISTED READ rating. BOMBE never finishes the remaining wheels for you: you still have to turn them. If more than one rotor is wrong, tap BOMBE again after each wheel sets. You can close an assisted dispatch and still earn a perfect mark later with RETRY CLEAN.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What is the difference between CLEAN READ and ASSISTED READ?</h2>
+    <p>If you close a dispatch without tapping BOMBE, the red wax seal reads CLEAN READ. If you used BOMBE at least once, the dispatch still closes and counts toward progress with ASSISTED READ. Every closed dispatch can be replayed: choosing RETRY CLEAN resets the dials and hint count, and a solve with no BOMBE upgrades its stored rating to CLEAN READ. Daily telegrams follow the same rule on their own date.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>How many intercepts, chapters and rotors are there?</h2>
+    <p>There are 60 campaign intercepts across six chapters of ten: <b>The Cafe Table</b>, <b>The Drawer Wire</b>, <b>The Sugar Bowl</b>, <b>The Seven Marks</b>, <b>The Archive Room</b> and <b>The Last Dispatch</b>. Each chapter opens with shorter pages and adds longer lines and new rotor combinations as you go. The Rotor Museum holds twelve brass wheels: The Saucer, The Drawer Wire, The Sugar Bowl, The Seven Mark Coin, The Ledger Ribbon, The Cold Cup, The Nyhavn Bell, The Paperclip, The Matchbox, The Thermos, The Copyist and The Window Table.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>How does the Rotor Museum unlock?</h2>
+    <p>When you close a dispatch, the two or three rotors it used are recorded in your ledger and become visible in the Rotor Museum. Each unlocked rotor has a short file with its ring letter, wiring alphabet, bench name and a line of provenance. Two rotors per campaign intercept follow a stepping pattern across the twelve wheels, and daily telegrams use a second stepping pattern, so playing both fills the museum.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>What is the Daily Telegram?</h2>
+    <p>One seeded three-page telegram for each calendar date, the same for every player. The 366 dates include February 29. It uses its own dispatch and rotor triple from across the museum. Closing it stores your rating on that date; there is no streak, no timer and no penalty for missing a day. Reopen it from the title screen at any time to see your stored result or replay it clean.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>Are these real cipher machines or real historical messages?</h2>
+    <p>No. Every dispatch, rotor, cafe, courier, chapter and story in Three Pages is original fiction written for the game. The brass wheels are fictional puzzle mechanisms with made-up wirings; they are not real cipher machines, do not reproduce any real equipment and are not used for any real purpose. Nothing in the game refers to a real organization, person, event or document.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. Three Pages is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap within three seconds. You can also switch the synthesized mechanical sound effects on or off in SETTINGS.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Accessibility and readability</h2>
+    <p>The game uses dark ink on warm parchment for every page and rotor file, with high contrast against the espresso table. Pages are not distinguished by colour alone: each carries a PAGE I, PAGE II or PAGE III label and a roman numeral, and the active crib word is both tinted and framed inside the sentence. Rotors sit in fixed left-to-right positions under engraved rotor names, and the solved state is stated in words with a wax seal. Sound is optional. The layout reflows for tall phones and tablets.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>I think a dispatch cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign and daily dispatch is generated from a verified plaintext, ciphertext and three-letter solution, and the rule engine is re-checked by more than 68,000 automated assertions before each build; the full 60-intercept campaign is also solved end-to-end in the automated UI test. If a dispatch looks impossible, first tap RESET and check the crib note on its page. If it still fails, email the intercept number (or daily date), a screenshot and your device details; please do not keep guessing through it.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Three Pages / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>
