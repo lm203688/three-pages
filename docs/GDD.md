@@ -153,7 +153,7 @@ Each dispatch chooses one page (campaign: chapter // 2 clamped to 2; daily: date
 | Web gallery | PASS 12 JPEGs | 360x640 q88 progressive in web/shots |
 | Pages bundle | PASS | index/privacy/support + offline fonts and icon; `tools/check_pages.py` |
 | ASCII guard | PASS | all HTML, GDScript, data, Python tools, docs checked for non-ASCII bytes |
-| CI | pending first push | workflow written; local equivalent executed on Windows |
+| CI | PASS after first push | GitHub Actions CI run `52473539204` success; Pages build run `52473533097` success; root/privacy/support all HTTP 200 on 2026-12-29 |
 
 ## 9. Pre-release engineering retrospective (M2)
 
@@ -208,3 +208,39 @@ Book 06 is a colony-inhibition grid-growth puzzle (90 levels, six chapters, dail
 2. Create ASC bundle ID and app record via web, fill metadata, price, availability, privacy, screenshots, archive Xcode 27 build via GitHub Actions, attach review recording, submit and monitor.
 3. On READY_FOR_SALE: share https://apps.apple.com/app/id<ASSIGNED_APP_ID> (replace with the numeric Apple ID assigned when the ASC record is created), then run the Windows local backup (zip plus extracted project, excluding .git, .godot, build caches and all credentials) into the ThreePages folder of the iOS game backup directory and update that folder's backup manifest and verification JSON.
 4. Write final postmortem in the skill postmortems folder with real App Store Connect metrics when available, then start Book 06 using the thresholds above.
+## 12. Final ship record and postmortem at submission (2026-12-29)
+
+This closes the release engineering loop. Live-user metrics still do not exist at submission time; every statement below is a measured local/CI/ASC fact, and anything about player enjoyment, conversion or retention remains a hypothesis until real App Store Connect data exists.
+
+### Ship facts
+
+- App Store Connect App Apple ID `6853511741`; bundle `com.lixing.compileerrorsthreepages` (resource `CD3PRLN9GZ`); SKU `threepages-ios-001`; title `Compile Errors: Three Pages`; subtitle `Decode the Three Pages`.
+- Version 1.0 `34d5b456-db7d-4940-ae00-7b1d71c3ac27`; build 1 `73aed33a-6afa-4701-8004-c2d79a62c697` VALID (minOsVersion 16.0, usesNonExemptEncryption False), bound with HTTP 204.
+- Archive workflow `lm203688/followdeck-ios/.github/workflows/threepages-ios-archive.yml` commit `0ff4345d1d48477e33a60ac69cd41cd0d583ea26`; runs `52474196326`, `52475402572` and `52487405744` were auto-cancelled after 15 minutes queued; redispatch run `52489955621` completed success at 2026-12-29T09:24:03Z on runner GitHub Actions 1000104495.
+- Repository `lm203688/three-pages` main `57f650ebdf3c50fd59e7507a1049eaa079d6cd79`; CI run `52473539204` success; Pages build run `52473533097` success; all three public URLs HTTP 200.
+- Store metadata stored and read back: description 2,909 characters, promotional text 155, keywords 86; price USD 3.99 schedule created (201); category GAMES / GAMES_PUZZLE / GAMES_BOARD; age rating FOUR_PLUS from the truthful questionnaire; copyright `2026 Xing Li`; App Privacy Data Not Collected published via web; availability 175 territories with only CHN unavailable (174 on).
+- Screenshots: 8 iPhone 1320x2868 + 6 iPad 2064x2752, all COMPLETE.
+- Review recording: review-lab `x11-demo` run `52475339511` success, artifact `18126010666`; raw 115.0 s, blackdetect head 0-2.6 s and tail 110.8-114.95 s; trimmed to 108.10 s, 720x1280, 20 fps, H.264, 2,169,201 bytes, MD5 `53a312c197d49d942183a106dc4de2bb`; contact sheet inspected; ASC attachment `9b927a01-4db1-48df-ae7d-e572aeaa31e8` COMPLETE; review detail `b0434d4b-8b7e-4013-84a6-e0b00c122880` notes 3,351 characters, demoAccountRequired false.
+- Submission `8c884321-2b19-4d44-a905-8fbe639372b6` submittedDate 2026-12-29T09:27:11.731Z; submission state WAITING_FOR_REVIEW; version appStoreState and appVersionState WAITING_FOR_REVIEW.
+
+### What worked in the release phase
+
+1. Reusing the proven One Space scripts (setup, recording attachment, submit, archive workflow) with only IDs and copy changed kept the ASC write surface small and readable.
+2. The recording driver exercised the real screens end to end (title, BEGIN, two intercepts with CLEAN READ, RETRY CLEAN upgrade, ledger, daily telegram, rotor museum detail, manual, settings) and produced a clean 108.10 s portrait recording on the first review-lab run.
+3. Black-frame trimming produced a recording with no black segment over the detection threshold; the contact sheet confirmed every section was visible.
+4. Full read-back after each write (screenshots COMPLETE, attachment COMPLETE, notes length, availability off-list, price schedule, build VALID) caught nothing at submission because each gate was checked before moving on.
+5. After the build became available, binding (204), submission creation (201), item attach (201) and submit (200) ran in one pass; submission and version both moved to WAITING_FOR_REVIEW with a submittedDate.
+
+### What hurt and the concrete fix
+
+1. `xcode-27` runner availability was intermittent: three dispatches (`52474196326`, `52475402572`, `52487405744`) sat queued for 15 minutes and were auto-cancelled with no steps and no runner. Redispatching the same workflow (`52489955621`) got a runner in seconds and completed green; no YAML or signing change was needed. Fix: do not rewrite the workflow or change labels for a queue-only failure; inspect `jobs` for empty steps/runner, redispatch, and keep concurrency unchanged.
+2. `GET /v1/builds?filter[app]=6853511741` returned an empty list even after upload success. Fix: read `GET /v1/apps/6853511741/builds?limit=10` and then poll `GET /v1/builds/{id}`; the build was PROCESSING and turned VALID about a minute later.
+3. `whatsNew` PATCH still returned 409 STATE_ERROR after binding build 1. Fix: accepted as optional for a first 1.0 release and left empty; submission succeeded.
+4. Draft description length was noted as 2,839 characters while App Store Connect stored 2,909 (text itself matched after write); the checklist now records the stored value. Fix: record the server-read length, not a hand count.
+5. The release notes draft said "finalize after recording attachment"; after upload the notes grew from 2,281 to 3,351 characters with an explicit recording section describing the real flow. Fix: keep notes and the actual recording content in sync and re-read both at submission.
+
+### Scope truth and open hypotheses
+
+- Scope shipped: 60 campaign intercepts across six chapters, 12 rotor files, 366 daily telegrams, three hand-written English pages per dispatch, offline local save, no ads, no IAP, no network, no account, no analytics. None of the 60 intercepts or 12 rotors was cut.
+- H1 (price fairness at USD 3.99), H2 (three-dial thumb comfort), H3 (difficulty curve and drop-off), H4 (warm cafe theme differentiation) remain hypotheses; no live-user data exists yet.
+- On READY_FOR_SALE: share https://apps.apple.com/app/id6853511741, run the Windows local backup into the ThreePages folder of the iOS game backup root on the Windows desktop (zip plus extracted; source, 23 in-app screenshots, 16 store frames, metadata, pages, release artifacts; exclude `.git`, `.godot`, build caches and all keys/tokens/credentials) and update the backup manifest and verification JSON. Then refresh the postmortem with real ASC metrics and start Book 06 from section 10 thresholds.
