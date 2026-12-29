@@ -14,7 +14,7 @@ Every intercept is three short pages on thin paper. Page I is decoded by Rotor I
 - `scripts/capture_shots.gd` - real-window capture driver (14 screens at three resolutions, pointer hit and solve test)
 - `tools/` - content generator, icon painter, store frame composer, web shot exporter, contact sheet builder, Pages validator
 - `index.html`, `privacy.html`, `support.html` - static GitHub Pages bundle
-- `docs/GDD.md` - design, formal rules, evidence, M2 retrospective and Book 06 thresholds
+- `docs/GDD.md` - design, formal rules, evidence, M2 retrospective, final ship record and Book 06 thresholds
 - `docs/APP_STORE_METADATA_DRAFT.md` - App Store metadata and checklist
 - `store/` - 8 iPhone 1320x2868 and 6 iPad 2064x2752 App Store frames
 - `web/` - offline fonts, icon and 12 gallery captures for GitHub Pages
