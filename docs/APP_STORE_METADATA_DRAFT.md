@@ -17,7 +17,7 @@
 
 Three short pages came through the wire. Turn three brass rotors until every page reads in English. 60 intercepts, 12 story wheels, a fresh daily telegram.
 
-## Description
+## Description (2,909 characters as stored in App Store Connect)
 
 Three short pages came through the wire tonight. Each one is locked by a ladder of brass rotors. Turn the wheels until the English surfaces, word by word.
 
@@ -74,14 +74,14 @@ puzzle,rotor,cipher,decrypt,word,logic,cafe,brass,offline,minimal,deduce,letters
 
 ## Submission checklist
 
-- [ ] GitHub repo pushed, Pages live, CI green
-- [ ] ASC app record created, bundle ID registered
-- [ ] Metadata fields written and read back
-- [ ] Price USD 3.99 set, availability 174 with CHN excluded
-- [ ] App Privacy published Data Not Collected
-- [ ] Build 1 VALID and bound to version 1.0
-- [ ] 8 iPhone + 6 iPad screenshots COMPLETE
-- [ ] Review recording attached COMPLETE, notes finalized
-- [ ] Review submission WAITING_FOR_REVIEW
-- [ ] Retrospective recorded in GDD and skill log
+- [x] GitHub repo pushed (`lm203688/three-pages`, main `57f650ebdf3c50fd59e7507a1049eaa079d6cd79`), Pages live (three URLs 200), CI run `52473539204` success
+- [x] ASC app record created (Apple ID `6853511741`), bundle ID registered (resource `CD3PRLN9GZ`)
+- [x] Metadata fields written and read back: name, subtitle, promo 155, keywords 86, description 2,909, support/marketing/privacy URLs, copyright `2026 Xing Li`, category GAMES / GAMES_PUZZLE / GAMES_BOARD, age rating 4+
+- [x] Price USD 3.99 set (price schedule 201), availability 174 with CHN excluded (175 territories, only CHN available=false)
+- [x] App Privacy published Data Not Collected (web, published by Xing Li)
+- [x] Build 1 VALID and bound to version 1.0 (build `73aed33a-6afa-4701-8004-c2d79a62c697`, VALID, minOsVersion 16.0, usesNonExemptEncryption False, bound 204; archive run `52489955621` success)
+- [x] 8 iPhone + 6 iPad screenshots COMPLETE (iphone set `82111012-aa87-4625-b537-6d032999e1c4`, ipad set `7c38c3e5-4dea-4164-9b2c-59edc537f438`)
+- [x] Review recording attached COMPLETE, notes finalized (attachment `9b927a01-4db1-48df-ae7d-e572aeaa31e8`, 2,169,201 bytes, review detail `b0434d4b-8b7e-4013-84a6-e0b00c122880`, notes 3,351 chars)
+- [x] Review submission WAITING_FOR_REVIEW (submission `8c884321-2b19-4d44-a905-8fbe639372b6`, submittedDate 2026-12-29T09:27:11.731Z, version `WAITING_FOR_REVIEW`)
+- [x] Retrospective recorded in GDD and skill log (`docs/GDD.md` sections 9 and 12, `references/postmortems/three-pages.md`, `references/end-to-end-ship-log.md`)
 - [ ] Local Windows backup on READY_FOR_SALE
