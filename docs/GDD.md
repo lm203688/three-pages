@@ -1,4 +1,4 @@
-# Compile Errors: Three Pages - Game Design Document (v1.0, M2 complete)
+# Compile Errors: Three Pages - Game Design Document (v1.0, submitted for App Review)
 
 - Series: Compile Errors: Volume II, Book 05 (source motif v12)
 - Genre: rotor-alignment / cipher decipher puzzle
@@ -202,12 +202,12 @@ Book 06 is a colony-inhibition grid-growth puzzle (90 levels, six chapters, dail
 7. Test hygiene: write input lengths beside boundary expectations; derive smoke flow indices from current UI state; rerun rule and smoke tests after every test-only edit and report actual counts only.
 8. Asset pipeline: 1024x1024 RGB icon, 14 store frames (8 iPhone 1320x2868 + 6 iPad 2064x2752), 12 web shots, pages 200 on three URLs, CI green, then ASC metadata and archive.
 
-## 11. Next steps after this document
+## 11. Next steps after this document (status as of 2026-12-29)
 
-1. Push repository lm203688/three-pages, enable Pages, verify CI and three pages return 200.
-2. Create ASC bundle ID and app record via web, fill metadata, price, availability, privacy, screenshots, archive Xcode 27 build via GitHub Actions, attach review recording, submit and monitor.
-3. On READY_FOR_SALE: share https://apps.apple.com/app/id<ASSIGNED_APP_ID> (replace with the numeric Apple ID assigned when the ASC record is created), then run the Windows local backup (zip plus extracted project, excluding .git, .godot, build caches and all credentials) into the ThreePages folder of the iOS game backup directory and update that folder's backup manifest and verification JSON.
-4. Write final postmortem in the skill postmortems folder with real App Store Connect metrics when available, then start Book 06 using the thresholds above.
+1. DONE: repository lm203688/three-pages pushed, Pages live, CI green, all three pages return 200.
+2. DONE: ASC bundle ID and app record created via web, metadata/price/availability/privacy/screenshots filled, Xcode 27 build 1 archived and uploaded via GitHub Actions, review recording attached, submission WAITING_FOR_REVIEW. See section 12 for exact IDs and states.
+3. PENDING: on READY_FOR_SALE share https://apps.apple.com/app/id6853511741, then run the Windows local backup (zip plus extracted project, excluding .git, .godot, build caches and all credentials) into the ThreePages folder of the iOS game backup directory and update that folder's backup manifest and verification JSON.
+4. Postmortem recorded at submission in `references/postmortems/three-pages.md`; refresh it with real App Store Connect metrics when available, then start Book 06 using the thresholds above.
 ## 12. Final ship record and postmortem at submission (2026-12-29)
 
 This closes the release engineering loop. Live-user metrics still do not exist at submission time; every statement below is a measured local/CI/ASC fact, and anything about player enjoyment, conversion or retention remains a hypothesis until real App Store Connect data exists.
